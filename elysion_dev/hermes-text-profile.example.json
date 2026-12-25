@@ -1,0 +1,35 @@
+{
+  "platform_toolsets": {
+    "cli": []
+  },
+  "agent": {
+    "coding_context": "off"
+  },
+  "fallback_providers": [],
+  "compression": {
+    "enabled": false
+  },
+  "memory": {
+    "memory_enabled": false,
+    "user_profile_enabled": false,
+    "nudge_interval": 0
+  },
+  "auxiliary": {
+    "free_only": true,
+    "transient_retries": 0,
+    "title_generation": {
+      "enabled": false,
+      "model_upgrade_enabled": false
+    },
+    "background_review": {
+      "enabled": false
+    }
+  },
+  "plugins": {
+    "enabled": [],
+    "auto_update_check_hours": 0,
+    "auto_apply": false
+  },
+  "mcp_servers": {},
+  "hooks": {}
+}

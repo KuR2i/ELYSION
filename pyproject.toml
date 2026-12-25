@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elysion-dev"
+version = "0.1.1a9"
+description = "Local-first configurable team CLI (pre-release preview)"
+requires-python = ">=3.10"
+dependencies = []
+license = {file = "LICENSE"}
+
+[project.optional-dependencies]
+discord = []
+siwc = ["httpx==0.28.1", "PyJWT[crypto]==2.13.0", "cryptography==50.0.0"]
+
+[project.scripts]
+elysion-dev = "elysion_dev.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["elysion_dev*"]
+
+[tool.setuptools.package-data]
+elysion_dev = ["hermes-text-profile.example.json"]
