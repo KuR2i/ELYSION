@@ -1,14 +1,14 @@
 # ELYSION
 
-**ひとりでも、仕事をチームのように進める。**
+**Work like a team, even when you're on your own.**
 
-目標を入力し、仕事を分け、成果物を記録し、別の役割で確認する。ELYSION は、その流れを自分のPCで扱うための MIT ライセンスのオープンソースです。
+Define a goal, divide the work, save deliverables, and have another role review them. ELYSION is a local-first, MIT-licensed open-source tool for this workflow.
 
-- まずは [日本語のはじめかた](GET_STARTED_JA.md) へ
-- [ダウンロード](https://github.com/KuR2i/ELYSION/releases)
-- [不具合報告](https://github.com/KuR2i/ELYSION/issues)
+- [Getting started](GET_STARTED.md)
+- [Download](https://github.com/KuR2i/ELYSION/releases)
+- [Report an issue](https://github.com/KuR2i/ELYSION/issues)
 
-**現在は実験的なプレビューです。** Python 3.10 以上を使うコマンドライン版です。オフラインで仕事の計画・記録・確認を試せます。オフラインのひな形は AI が完成させた成果物ではありません。外部 AI の接続は既定では無効で、接続確認済みの環境は各リリースページに明記します。
+**Experimental preview.** Requires Python 3.10 or newer. Try planning, tracking, and reviewing work offline. Offline drafts are planning templates, not completed AI-generated results. External AI connections are disabled by default.
 
 ---
 
@@ -163,21 +163,21 @@ still needs the separate ordinary independent review. Earlier unknown sends
 are never replayed.
 
 
-## AI接続の対応範囲（Developer 0.1.1a9）
+## AI provider support (Developer 0.1.1a9)
 
-| 接続先 | 対応状況 |
+| Connection | Status |
 | --- | --- |
-| Codex CLI | 実証済み（限定実務） |
-| Hermes CLI | 互換確認済み・実モデル未実証 |
-| Codex app-server | 実験的・実モデル未実証 |
-| Sign in with ChatGPT | 実験的・実モデル未実証 |
-| その他の直接API・CLI接続 | 未実装 |
+| Codex CLI | Verified for limited live workflows |
+| Hermes CLI | Compatibility checked; live inference unverified |
+| Codex app-server | Experimental; live inference unverified |
+| Sign in with ChatGPT | Experimental; live inference unverified |
+| Other direct API/CLI adapters | Not implemented |
 
-個別モデルの接続条件は [PROVIDERS.md](PROVIDERS.md) を参照してください。Hermes 経由の個別サービスは未実証です。現在の実効モデル同時実行数は1で、役割別の自動モデル選択は未実装です。
+See [PROVIDERS.md](PROVIDERS.md) for connection requirements. Individual services via Hermes remain unverified. Effective model concurrency is one; automatic per-role model routing is not implemented.
 
-### 外部サービスは任意
+### External services are optional
 
-Python 3.10以上の通常オフライン起動とローカル知識・スキル・経験管理に、Discord、Notion、Google Drive、AIサービスのアカウントや外部設定は不要です。明示的に選んだprovider/connectorの必要設定が無ければその操作のみ拒否し、無設定のオフライン利用は可能です。外部AI CLIは利用者が個別導入・設定します。Notionの任意一ページ読取は実認証未確認、Google Driveのlive接続は未実装ですが、所有者が明示した外部エクスポートsnapshotをローカルへ取り込めます。任意SIWCライブラリは同梱せず、別ライセンスです（SIWC.md）。AI・外部サービスの料金や利用枠を保証しません。
+Offline workflows, local knowledge, skills, and experience management require no Discord, Notion, Google Drive, or AI account. An unconfigured connector or provider blocks only the operation that needs it. Install and configure external AI CLIs separately. Optional Notion single-page reads are implemented but live authentication is unverified. Live Google Drive integration is not implemented; local imports of explicitly selected export snapshots are supported. Optional SIWC dependencies are separately licensed and not bundled. See [SIWC.md](SIWC.md). Provider costs and usage allowances are not guaranteed.
 
 ### Hermes compatibility
 

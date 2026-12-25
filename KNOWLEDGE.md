@@ -8,7 +8,7 @@ Use the CLI from the Developer repository, with an explicit workspace directory:
 
     python -m elysion_dev --workspace ./demo knowledge init
     python -m elysion_dev --workspace ./demo knowledge put --record ./example.json
-    python -m elysion_dev --workspace ./demo knowledge search "復元の確認" --role reader
+    python -m elysion_dev --workspace ./demo knowledge search "Verify restoration" --role reader
     python -m elysion_dev --workspace ./demo knowledge get example --role reader
     python -m elysion_dev --workspace ./demo knowledge status
     python -m elysion_dev --workspace ./demo knowledge rebuild
@@ -19,8 +19,8 @@ Example UTF-8 JSON (entirely synthetic; the role is an application label, not an
       "id": "example",
       "version": 1,
       "previous_pin": null,
-      "title": "復元の確認",
-      "body": "合成例：復元後にファイル数と整合性を確認する。",
+      "title": "Verify restoration",
+      "body": "Synthetic example: check file counts and integrity after restoration.",
       "source_ref": "local:synthetic-example",
       "roles": ["reader"],
       "layer": "procedural",
@@ -29,9 +29,9 @@ Example UTF-8 JSON (entirely synthetic; the role is an application label, not an
       "valid_from": 0,
       "valid_to": 4102444800,
       "review_due": 4102444800,
-      "aliases": ["復旧手順"],
-      "applicability": "合成検証のみ",
-      "counterexample": "実際の復元結果を証明しない"
+      "aliases": ["Recovery procedure"],
+      "applicability": "Synthetic validation only",
+      "counterexample": "Does not prove an actual restoration result"
     }
 
 Required fields are id, version, previous_pin, title, body, source_ref, roles, layer, state, certainty, valid_from, valid_to, review_due. Roles must be a unique sorted list. Times are Unix seconds; review_due must be no later than valid_to. Optional fields: aliases, applicability, counterexample, links, observed_at, saved_at, audited_at. The body hash is computed automatically. Layer: source, episodic, semantic, procedural, unclassified. State: active, hold, retracted. Certainty: fact, explicit, hypothesis, unknown, conflicted. Labels are descriptive, not automatically verified evidence or permission.
