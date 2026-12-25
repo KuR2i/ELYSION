@@ -12,7 +12,7 @@ contents, installs a CLI, or changes the provider's account.
 | --- | --- | --- |
 | Codex | non-interactive `codex exec --json`, prompt on stdin, read-only sandbox, no approval escalation, ephemeral session, user-config ignored | Requests disabled shell/hooks/web/MCP; parses only completed text-turn events. Not a proof of full tool or network isolation. |
 | Codex typed (experimental, version 0.179.0 only) | Opt in with `kind: codex_app_server`, official stdio app-server; ephemeral isolatedDynamicTools with empty tools/environments, explicit text-only instructions and read-only response proof | Checks a bounded visible OpenAI model catalog and pins an exact model in thread start, checks same official Plus account and included allowance twice before a single turn; rejects credit balance, warnings, unknown events, tool/approval requests, mismatches and incomplete shutdown. No fallback. OS isolation still required; actual successful live model turn not yet verified. |
-| Hermes | non-interactive `hermes chat --query-file - --oneshot --format stream-json`, explicit model/provider, dedicated official profile, ignore rules | Official empty platform list verified with the Hermes v1.0.6 resolver (zero tool schemas); mock text receipt only, no live inference. Accepts only the terminal text result. |
+| Hermes | non-interactive `hermes chat --query-file - --oneshot --format stream-json`, explicit model/provider, dedicated official profile, ignore rules | Text-only; dedicated tool-disabled profile required. Compatibility checked; live inference unverified. |
 
 All require a user-installed, canonical executable with an operator-approved
 SHA-256, a bounded workspace, and the operator's explicit isolation assertion.
@@ -75,14 +75,8 @@ variables, disabled unless `ELYSION_PROVIDER_ENABLED=1`:
   syntax is supported by YAML; the ELYSION preflight accepts this JSON form only, not arbitrary YAML). Configure credentials only via Hermes's
   own supported authentication, not in this non-secret profile file. Do not
   install plugins, configure MCP, hooks, fallbacks, or unrelated credentials
-  there. ELYSION checks the text profile's controlling settings before launch;
-  it does not read auth files or install Hermes. --ignore-rules preserves
-  the profile while suppressing rules and auto-loaded context. An empty
-  --toolsets "" is not used because it falls back to defaults; --safe-mode
-  would ignore the profile. --source tool selects the documented integration
-  source. Hermes v1.0.6 profile resolution confirmed an empty effective tool
-  schema and explicit toolset selection without inference. This does not grant
-  ELYSION tool-call permission: its current provider route remains text-only.
+  there. ELYSION validates the profile before launch and never reads auth files.
+  Use Hermes v1.0.6 with the supplied tool-disabled profile. The adapter remains text-only.
   One-shot excludes session-title inference; compression is disabled and
   no fallback providers are configured. Auxiliary free-only constrains
   OpenRouter fallback but is not a universal billing guarantee.
@@ -91,7 +85,7 @@ variables, disabled unless `ELYSION_PROVIDER_ENABLED=1`:
   connection in the existing isolated environment. Do not use paid API
   connections without the operator's authorization.
 
-The stock `codex` exec route now performs one official read-only stdio
+The `codex` exec route performs one official read-only stdio
 `account/rateLimits/read` observation before sending the approved prompt. It
 requires ordinary Plus usage eligibility, both official usage windows above
 the selected remaining reserve, and no purchased/unlimited credits. No
@@ -111,8 +105,7 @@ proof `OFFICIAL_RESERVE_REFUSED` and logical `NOT_SENT_ALLOWANCE` outcome.
 Unavailable, invalid or unconfirmed observation remains `HOLD_UNKNOWN`.
 The original durable claim and no-replay behavior are retained in both
 cases; a new, separately planned job is required for another explicit turn.
-This distinct stock exec path is experimental. A limited live stock CLI workflow and independent review passed with Codex 0.179.0 (see verification scope below);
-other models, platforms and paths are not thereby verified.
+Codex CLI 0.179.0 is verified for limited live work and independent review. Other models, platforms and paths are unverified.
 
 The child inherits only a limited OS path/locale/home-variable allowlist.
 Unrelated API keys, cloud/Git tokens and hook-approval settings are not
@@ -155,15 +148,7 @@ disabled/hash/path/policy refusal, secret environment filtering, timeout,
 oversize output and ambiguous tool/nonzero results. No real provider/model is
 called by these fixtures.
 
-Verification scope (not a guarantee for every installation): limited live stock
-Codex CLI business work and independent review were verified. Unverified
-requests are held without automatic replay; process exit alone cannot prove
-settlement. General quota enforcement, billing and cross-platform OS
-isolation remain unverified. The claim receipt optionally retains bounded typed
-adapter state, reason, launch flag, elapsed time, exit code, stream hash and finite
-parser branch/event/item categories; opaque fields and raw process data are not
-saved, and historic missing reasons cannot be recovered.
-The adapter is optional, not a claim that every CLI version has been supported.
+Verification scope: Codex CLI limited live workflows and independent review are verified; Hermes and Codex app-server live paths are not verified. General quota enforcement, billing and OS isolation are not guaranteed. Receipts contain bounded diagnostic categories, not raw process data.
 
 Official primary references:
 
@@ -180,33 +165,20 @@ The normal CLI is offline. The operator may opt into exactly one text-only reque
 
     python -m elysion_dev --workspace APPROVED_WORKSPACE work KEY --actor PRODUCER --expected-revision REVISION --provider-turn
 
-This requires explicitly configured ELYSION_PROVIDER_* variables, a selected executable pin and the exact approved isolated workspace. The selected job title/context and bounded work metadata are sent to that provider; do not enter private data or secrets in that job. No private personal or organizational knowledge is bundled or automatically transferred. Approved provider work may include relevant current role-scoped local knowledge, shared skill guidance and matching audited experience. Use --no-auto-context to disable automatic selection, --knowledge-query/--experience-key/--skill for optional selection, or context-preview before sending. The provider may read home, files and permitted environment available to the caller OS identity. The launcher pin does not pin its dependencies, and the isolation assertion is not proof of containment. Use real OS isolation configured separately before enabling this feature. Limited stock CLI work and independent review are described under verification scope above. Windows descendant containment, broad quota/billing guarantees and STOP-related termination are not certified. A verified result held due to STOP may be read back after resume via provider-reconcile KEY --actor PRODUCER --revision REVISION; this never makes a new provider call. UNKNOWN remains held, never automatically retried. A separate reviewer must verify output before PASS.
+This requires explicitly configured ELYSION_PROVIDER_* variables, a selected executable pin and the exact approved isolated workspace. The selected job title/context and bounded work metadata are sent to that provider; do not enter private data or secrets in that job. No private personal or organizational knowledge is bundled or automatically transferred. Approved provider work may include relevant current role-scoped local knowledge, shared skill guidance and matching audited experience. Use --no-auto-context to disable automatic selection, --knowledge-query/--experience-key/--skill for optional selection, or context-preview before sending. The provider may read home, files and permitted environment available to the caller OS identity. The launcher pin does not pin its dependencies, and the isolation assertion is not proof of containment. Use real OS isolation configured separately before enabling this feature. Windows descendant containment, broad quota/billing guarantees and STOP-related termination are not certified. A verified result held due to STOP may be read back after resume via provider-reconcile KEY --actor PRODUCER --revision REVISION; this never makes a new provider call. UNKNOWN remains held, never automatically retried. A separate reviewer must verify output before PASS.
 
-The additional CLI, diagnostic and strict warning-rejection tests use fake providers only. The stock CLI parser accepts only narrowly recognized official pre-turn warnings when followed by a complete single text turn. Codex warnings can also indicate skipped events, so severity alone cannot establish a complete safe turn. In-turn, fatal, unknown, incomplete and tool events still hold. Finite parser diagnostics help identify rejection classes without retaining raw event content. This is not a diagnosis or proof of resolution of either earlier UNKNOWN. These commands do not add automatic model calls to tick, run, connector intake or independent audit.
+Unrecognized, incomplete or tool-bearing responses are held without replay. The parser retains bounded diagnostics, not raw event text.
 
 ## Typed app-server protocol acceptance
 
-The official experimental app-server path is pinned to 0.179.0. Do not enable it on other versions. Its protocol isolation acknowledgment is not OS security proof; independently isolate files, credentials, network and descendants. The adapter records only finite state booleans and digests; account identifiers and raw protocol messages are not saved. Credential-free isolated startup, unsubscribe and clean shutdown have been measured. Synthetic protocol fixtures cover completed turns and negative events; a successful live model turn is not yet established. Unknown notices fail closed. Do not replay held requests.
+The official experimental app-server path is pinned to 0.179.0. Do not enable it on other versions. Its protocol isolation acknowledgment is not OS security proof; independently isolate files, credentials, network and descendants. The adapter records only finite state booleans and digests; account identifiers and raw protocol messages are not saved. Protocol compatibility is checked offline; live model completion is unverified. Unknown notices fail closed. Do not replay held requests.
 
-The typed adapter makes one official `model/list` read before the turn. An explicit owner model must match exactly one visible text-capable, non-specialty catalog item; otherwise the bundled-known v0.179.0 default `gpt-5.5` is selected explicitly only if the current restricted OpenAI catalog also lists it. It is never replaced automatically. This bundled-known fallback is not a compatibility or availability guarantee. For qualification, an operator must explicitly select an eligible visible model from the current account catalog and verify support by the exact installed runtime. Use no automatic substitution. An empty, partial, ambiguous or malformed catalog fails closed, as does a thread response selecting another model. Catalog presence is not proof of runtime metadata provenance, account entitlement or billing. Model metadata fallback warnings are still held (not suppressed). A credential-free loopback fixture demonstrated that a catalog-known model eliminates a synthetic missing-metadata warning; this is not live provider acceptance.
+The typed adapter makes one official `model/list` read before the turn. An explicit owner model must match exactly one visible text-capable, non-specialty catalog item; otherwise the bundled-known v0.179.0 default `gpt-5.5` is selected explicitly only if the current restricted OpenAI catalog also lists it. It is never replaced automatically. This bundled-known fallback is not a compatibility or availability guarantee. For qualification, an operator must explicitly select an eligible visible model from the current account catalog and verify support by the exact installed runtime. Use no automatic substitution. An empty, partial, ambiguous or malformed catalog fails closed, as does a thread response selecting another model. Catalog presence is not proof of runtime metadata provenance, account entitlement or billing. Model metadata fallback warnings are still held (not suppressed).
 
 
-### Qualified offline native package configuration (not a live acceptance)
+### Required native package configuration
 
-Use the complete official Codex v0.179.0 distribution; do not copy a lone
-binary out of its package. The matching same-package codex-code-mode-host
-must be available in the isolated runtime namespace. The official package
-archive digest was verified for the synthetic fixture; its signature bundle
-was not independently verified. Platform compatibility and actual entitlement
-remain unverified.
-
-The typed adapter now pins reasoning effort low when starting the app-server,
-requires the same thread acknowledgement and passes low for the single turn.
-The exact official native executable and same-package host produced a local
-synthetic text completion with an explicitly selected model, exact low at thread/turn/upstream,
-zero tool declarations, one static mock response, and clean shutdown. This
-was a no-auth local fixture, not a paid or actual model call. Do not assume
-this model or any other catalog entry is usable on a real account.
+Use the complete official Codex v0.179.0 distribution, including its matching codex-code-mode-host companion. The adapter uses low reasoning effort and text only. Live model compatibility is unverified.
 
 Illustrative PowerShell configuration; replace placeholders with reviewed
 local values, leave the adapter disabled until the official runtime, companion
@@ -227,15 +199,7 @@ Catalog presence, the executable hash, low effort, successful local fixture,
 and the operator assertion do not guarantee actual entitlement, billing,
 sandbox containment or token use. An unknown result is HOLD, never replayed.
 
-Stock Codex 0.179.0 may emit typed nonfatal startup warnings between thread and turn start. The adapter accepts that envelope only when a single complete text-only turn and final answer follow; explicit event loss, goal timeout, in-turn warnings, tool events, fatal/incomplete streams and malformed or duplicate items still hold. Raw warning text is not stored. Unverified requests are not replayed; the limited live stock CLI workflow is described above.
-
-New verified typed receipts retain the actual adapter provider. On
-STOP reconciliation, its diagnostic is required and must match the
-recorded provider's successful typed projection; route/type/reason
-mismatch is refused without dispatch. Historical base-only or unbound
-typed receipts retain their original compatibility; historical routes
-cannot be reconstructed from missing metadata. This is not tamper-proof
-storage or a claim of hostile-filesystem isolation.
+Codex startup warnings are accepted only when the structured text turn completes; ambiguous or incomplete responses hold. STOP reconciliation requires a matching successful receipt and never sends another request.
 
 The foreground task brief is shared by stock CLI and SIWC consent/send:
 assigned role, work kind, requested goal, and supplied local context.

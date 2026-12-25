@@ -38,8 +38,7 @@ authentication/interoperability is unverified. The default configurable local
 worker ceiling is 4, limited further by measured capacity and case settings;
 current model execution remains one lane per workspace. Skill files are
 guidance, not commands. Do not treat role labels
-as credentials or claim unavailable capabilities. The personal ELYSION
-role configuration is not bundled.
+as credentials or claim unavailable capabilities. Only generic role presets are bundled.
 
 ## Quick start
 
@@ -75,12 +74,12 @@ While stopped, use `goal weekly "Review changes" --kind research --signal-file s
 
 ## Optional modules
 
-- The experimental stock Codex CLI connection now performs one official read-only included-Plus and no-credit observation before the selected exec job, with an owner-configurable remaining reserve (default 10%). This uses the same pinned CLI and owner-controlled home, retains explicit opt-in and does not add a post-turn usage query. No private auth state is saved by ELYSION. The official stock Codex CLI 0.179.0 route passed a limited live business workflow and independent review. See the verification history in PROVIDERS.md.
+- Optional AI connections: Codex CLI is verified for limited live workflows; Hermes CLI and the typed Codex adapter are experimental and not live-verified. See [PROVIDERS.md](PROVIDERS.md) for setup and limitations.
 
 - `knowledge init` creates a local Markdown vault. Use the knowledge commands to manage structured records. `work ... --offline-draft --knowledge-query <text>` attaches up to three current, role-scoped evidence excerpts with an untrusted label; it does not verify originals or grant authority.
 - REBOOT records an independently committed review automatically in `experience`; `--learn` remains a compatibility option. This is separate from the committed review; failed learning readback does not undo or rerun a review. Experience is evidence for proposals, not automatic permission or skill activation. On a new offline draft, `--experience-key <prior-key>` can attach a recorded, verified matching-scope outcome only when the selected producer was involved in that previous work.
 - `connectors --help` lists optional explicit connector actions. Discord support ships in the source package and has no extra runtime dependencies; the packaging selector `discord` adds no dependency. It remains disabled until the operator supplies an explicit local configuration. It is not called by `tick` or by model output. Network is not needed for the core.
-- `elysion_dev.providers` exposes an optional owner-configured official CLI adapter to integrators. The core's injectable `provider_work` requires a durable claim before calling it, never resends UNKNOWN, and holds verified in-flight output at STOP until separate local readback after resume. The default CLI remains offline. Experimental explicit opt-in text handoff is available via work KEY --actor ROLE --expected-revision N --provider-turn after the operator completes the separate, isolated provider setup in PROVIDERS.md. It sends the selected job title/context and bounded work metadata to the configured provider; relevant current, role-scoped local knowledge, shared skill guidance and matching audited experience may also be selected unless --no-auto-context is used. No private personal or organizational knowledge is bundled or automatically imported. Result review is still a separate local operation. The provider process may read the permitted environment, home and files available to the caller OS identity; the operator must impose real isolation. STOP does not prove descendant termination. Real usage quotas and Windows descendant containment are not verified. Unverified requests remain held without replay; process exit alone does not prove turn completion. The parser accepts narrowly recognized official pre-turn warnings and rejects ambiguous/in-turn failures; only bounded typed diagnostics are retained, without raw process output or credentials. The limited stock CLI acceptance described above does not establish other providers, platforms, parallel model execution or general interoperability. The adapter uses the operator-selected/pinned runtime locally; owner-attested isolation and configured runtime environment are not an OS sandbox measurement. Installed provider authentication, consumption, and OS isolation are not certified by the fixture. Do not activate a live adapter without validating it on the selected machine. An additional experimental typed Codex v0.179.0 path has completed a credential-free official native loopback fixture with its matching Code Mode host companion, an explicitly selected model, low effort, zero tool declarations and a synthetic response. This is not a successful real model turn or an entitlement/OS isolation guarantee. Use the exact official package, matching companions and an explicitly selected eligible model; see PROVIDERS.md.
+- Online work sends only the selected job and applicable local context to the configured provider. Use `context-preview` and `--no-auto-context` to control context. Results require review; unknown sends are not retried. Configure real OS isolation before enabling a provider. See [PROVIDERS.md](PROVIDERS.md).
 
 ### Optional Discord phone control
 
@@ -90,14 +89,9 @@ A separate explicit connector tick can read an owner-only private channel after 
 
 A separate opt-in foreground command and local protected credential store are under qualification. See SIWC.md for terms, constraints, included-only owner verification and explicit limits. The normal CLI, existing providers and default offline behavior are unchanged. No successful live SIWC model completion is verified. This experimental connection includes bounded response-event parsing and foreground-only session renewal; synthetic qualification is not proof of live interoperability.
 
-## Verification and release boundary
+## Verification and limitations
 
-Extract the source ZIP and run `python -m elysion_dev --help` inside it; this path needs no installation, network, external dependencies, or account. Run `python -B -m unittest discover -s tests -v` from this directory. Tests use synthetic local workspaces, fixtures, and no real model or connector transmission. This preview demonstrates a local workflow and a limited verified stock CLI business workflow and independent review, not autonomous production operation, OS-verified sandboxing, general subscription/billing guarantees or verified 24-hour unattended restart. The source package and wheel metadata are prepared under the MIT License (see LICENSE). The release page identifies the exact distributed version and its verified capability boundaries.
-
-The experimental foreground SIWC route may renew an already connected same-account session near access-token expiry after exact local job consent. It does not poll, sign in automatically, or retry an uncertain token exchange. Explicit sign-out and provider disconnection remain available; invalid or revoked sessions require a deliberate new sign-in. Actual renewal and live model completion remain unverified.
-
-The experimental SIWC response projection accepts bounded inert metadata without retaining it, while authoritative identity, status, text, tools, and plan/authority checks remain strict. Live SIWC interoperability remains unverified.
-
+The source and wheel are MIT-licensed. Run `python -m elysion_dev --help` to get started, or `python -B -m unittest discover -s tests -v` for offline tests. Codex CLI has limited live verification; other live paths are unverified. No guarantee of OS-level sandboxing, billing, general model quality or unattended operation after OS restart. See the release page for fixed downloads and [PROVIDERS.md](PROVIDERS.md) for connection requirements.
 
 ## Customize your team and prompts (optional)
 
@@ -171,21 +165,15 @@ are never replayed.
 
 ## AI接続の対応範囲（Developer 0.1.1a9）
 
-| 接続先 | 現時点の対応 |
+| 接続先 | 対応状況 |
 | --- | --- |
-| 1. OpenAI Codex CLI | 公式stock CLI 0.179.0、対応条件を満たすアカウントで限定実業務・独立確認を実証（ChatGPT Plusなど製品要件は PROVIDERS.md）。別のtyped app-server経路は実モデル未確認。 |
-| 2. OpenAI API（API key直接） | 専用/直接アダプター未実装。API従量課金は上記Plus経路と別。SIWC foregroundも実モデル未確認。 |
-| 3. Google Gemini API | 専用/直接アダプター未実装。 |
-| 4. Google Gemini CLI | 専用アダプター未実装。 |
-| 5. Anthropic Claude API | 専用/直接アダプター未実装。 |
-| 6. Anthropic Claude Code | 専用アダプター未実装。 |
-| 7. Ollama | 専用/直接アダプター未実装。 |
-| 8. LM Studio | 専用/直接アダプター未実装。 |
-| 9. その他OpenAI互換API等 | 専用/直接アダプター未実装。任意base URLの汎用API接続なし。 |
+| Codex CLI | 実証済み（限定実務） |
+| Hermes CLI | 互換確認済み・実モデル未実証 |
+| Codex app-server | 実験的・実モデル未実証 |
+| Sign in with ChatGPT | 実験的・実モデル未実証 |
+| その他の直接API・CLI接続 | 未実装 |
 
-Hermes CLIには利用者が明示的にprovider/modelを指定する一般的な接続枠がありますが、実インストール版の公式設定・実効ツールスキーマと模擬受領を確認済みですが、個別のモデル/サービス互換性・認証・料金は未実証です。auto/customや任意base URL接続を提供するものではありません。実装済みアダプター・設定条件の詳細は PROVIDERS.md を参照してください。
-
-実業務受入では、単一の公式stockモデル経路を複数の役割（4役）で利用しました。BLOOMの現行実行は1つのprovider instance、実効モデルレーン1です。設定時の手動provider/model選択と、役割別のモデルを自動選択・切替する機能は別であり、後者は未実装です。
+個別モデルの接続条件は [PROVIDERS.md](PROVIDERS.md) を参照してください。Hermes 経由の個別サービスは未実証です。現在の実効モデル同時実行数は1で、役割別の自動モデル選択は未実装です。
 
 ### 外部サービスは任意
 
@@ -193,6 +181,6 @@ Python 3.10以上の通常オフライン起動とローカル知識・スキル
 
 ### Hermes compatibility
 
-Optional Hermes v1.0.6 CLI flags and official profile tool-schema resolution were checked without inference for empty and explicit tool selection. ELYSION remains text-only and does not authorize those tools. The stock Codex verification scope is documented in PROVIDERS.md; Hermes model/authentication/billing and individual providers remain unverified. See PROVIDERS.md for the optional isolated profile. No Hermes, Discord, Notion or external service is required for default offline use.
+Hermes is optional. CLI/profile compatibility is checked; live model, authentication and billing are unverified. The adapter is text-only. See [PROVIDERS.md](PROVIDERS.md).
 
 Auxiliary free-only restricts an OpenRouter fallback lane only; it is not a guarantee of zero auxiliary requests or charges. Model execution and costs require the operator to choose the approved account/route.

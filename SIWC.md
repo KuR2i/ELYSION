@@ -23,7 +23,7 @@ shared, managed, cloud or synced drive or include it in backups sent elsewhere.
 
 Only the selected, explicitly accepted job title/context and bounded work
 metadata is sent to OpenAI for the single text turn. Your ChatGPT conversations,
-memories, Personal Second Brain, knowledge vault and API key are not accessed or
+memories, local knowledge and API key are not accessed or
 automatically attached. Do not put secrets/private information in that job.
 The model result is untrusted and must undergo separate review. No tools, shell,
 external actions or automatic publication are authorized. There is no background
@@ -117,15 +117,7 @@ meter. If an app cap or reserve is not visible or sufficient, cancel and HOLD.
 Do not retry an uncertain provider result even with another account or model.
 A bounded local owner-attestation record is consumed before the existing durable work claim records completion or unknown and prevents replay. If preflight later holds, that admission is not automatically retried.
 
-The experimental implementation pins the local Python executable hash for the direct
-transport and does not install or vendor its optional dependencies. Dependency metadata examined identified
-httpx 0.28.1 (BSD-3-Clause), PyJWT 2.13.0 (MIT), cryptography 50.0.0
-(Apache-2.0 OR BSD-3-Clause), httpcore 1.0.9 (BSD-3-Clause), anyio 4.14.2
-(MIT), certifi 2026.10.19 (MPL-2.0), idna 3.18 (BSD-3-Clause), h11 0.16.0
-(MIT), cffi 2.1.1 (MIT-0), pycparser 3.0 (BSD-3-Clause), typing_extensions
-4.16.0 (PSF-2.0). These packages were not redistributed, and metadata is not a
-full vulnerability or supply-chain audit. Actual target runtime dependencies
-and licenses must be reviewed before activation or distribution.
+The optional direct transport requires a verified local Python executable. Optional dependencies are not bundled; review their installed versions and licenses before use.
 
 STOP is checked atomically immediately before the POST admission; a persisted
 one-use owner attestation and core pending claim are tied to prompt, account,

@@ -53,9 +53,9 @@ An optional links entry contains type, target_id, target_version, target_pin, ev
 
 ## Scope and tradeoffs
 
-The search uses deterministic NFKC normalization and Latin tokens/Japanese overlapping two- and three-character grams with an IDF/length-normalized ranking. This is a lightweight generic implementation of established lexical ranking concepts, not a semantic embedding, completeness guarantee, or claim of reproducing a research benchmark. It uses concepts previously validated for the private system without importing any private source, data or configuration. No third-party dependency is bundled in this module and no licensing claim about an existing private component is made.
+The search uses deterministic NFKC normalization and Latin tokens/Japanese overlapping two- and three-character grams with an IDF/length-normalized ranking. This is a lightweight generic implementation of established lexical ranking concepts, not a semantic embedding, completeness guarantee, or claim of reproducing a research benchmark. No third-party dependency is bundled in this module.
 
-The current version deliberately revalidates the entire canonical inventory before/after reads, rebuilds the small metadata index after an append, and caps total canonical data at 64 MiB / 20,000 historical files. It is intended for an initial personal Developer workspace; large-scale incremental indexing, true historical graph queries, model-assisted semantic links, and real business improvement evaluation are not implemented. It trades speed for an auditable correctness baseline. Do not represent synthetic tests as autonomous work or production readiness.
+The current version deliberately revalidates the entire canonical inventory before/after reads, rebuilds the small metadata index after an append, and caps total canonical data at 64 MiB / 20,000 historical files. It is intended for a small local workspace; large-scale incremental indexing, true historical graph queries, model-assisted semantic links, and real business improvement evaluation are not implemented. It trades speed for an auditable correctness baseline. Do not represent synthetic tests as autonomous work or production readiness.
 
 Automated tests (synthetic only):
 
